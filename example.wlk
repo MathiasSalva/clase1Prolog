@@ -1,11 +1,11 @@
 object rolando {
   var vida = 100
-  var tieneEscudo = true
+  var escudo = escudont
 
-  method vida() = vida
+  method vida() = vida // getter
 
-  method tieneEscudo(bool) { //setter
-    tieneEscudo = bool
+  method escudo(unEscudo) {
+    escudo = unEscudo
   }
 
   method correr(km) {
@@ -13,8 +13,8 @@ object rolando {
   }
 
   method recibirDanio(unidades) {
-    if (tieneEscudo) self.modificarVida(-unidades * 0.5)
-    else self.modificarVida(-unidades)
+    const nuevoDanio = escudo.calcularDanio(unidades)
+    self.modificarVida(-nuevoDanio)
   }
 
   method descansar(horas) {
@@ -24,4 +24,18 @@ object rolando {
   method modificarVida(valor) {
     vida = (vida + valor).max(0).min(100)
   }
+}
+
+object escudoMadera {
+
+  method calcularDanio(unidades) {
+    return unidades * 0.5
+  }
+
+}
+
+object escudont {
+
+  method calcularDanio(unidades) = unidades
+
 }
